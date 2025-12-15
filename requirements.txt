@@ -1,0 +1,16 @@
+numpy
+scipy
+Pillow
+cython
+matplotlib
+scikit-image
+tensorflow==2.8.0
+keras==2.8.0
+opencv-python
+h5py
+imgaug
+python-telegram-bot==20.7
+pandas
+requests
+fastapi
+uvicorn

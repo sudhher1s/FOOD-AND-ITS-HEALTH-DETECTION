@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>FoodKcal Demo</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 2rem; }
+#result { margin-top: 1rem; white-space: pre-wrap; font-family: Consolas, monospace; }
+button { padding: 0.5rem 1rem; }
+</style>
+</head>
+<body>
+<h1>FoodKcal – Image Detection</h1>
+<p>Select a food image and submit to the API.</p>
+<form id="uploadForm">
+  <input type="file" id="fileInput" name="file" accept="image/*" required />
+  <button type="submit">Detect</button>
+</form>
+<div id="result"></div>
+<script>
+const form = document.getElementById('uploadForm');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fileEl = document.getElementById('fileInput');
+  if (!fileEl.files.length) return;
+  const fd = new FormData();
+  fd.append('file', fileEl.files[0]);
+  const res = await fetch('/detect', { method: 'POST', body: fd });
+  const data = await res.json();
+  document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+});
+</script>
+</body>
+</html>
